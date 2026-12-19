@@ -1,18 +1,23 @@
-# Minhas Contas
+# Sena Financeiro
 
-Protótipo inicial de um gerenciador de contas pessoais.
+Aplicativo PWA de gerenciamento de contas pessoais.
 
-## Como executar
+## Acesso
 
-Abra o arquivo `index.html` no navegador. Não há dependências ou instalação necessária.
+Abra o app publicado em: https://eotemp.github.io/Sena_Finance/
 
-## O que já funciona
+Ele pode ser instalado no celular ou no PC pelo navegador, sem precisar abrir o VS Code.
 
-- Resumo de total, contas em aberto e contas pagas.
-- Lista de contas com categoria, vencimento e valor.
-- Busca por descrição ou categoria.
-- Filtro por status.
-- Cadastro de nova conta.
-- Marcação de conta como paga ou em aberto.
+## Recursos
 
-Os dados ainda ficam apenas na memória da página. A próxima evolução pode adicionar persistência local, recorrência, contas bancárias e autenticação.
+- Resumo de contas pagas e em aberto.
+- Busca e filtro por status.
+- Cadastro, edição, exclusão e marcação de contas como pagas.
+- Modo claro e escuro.
+- Tema dourado e animações.
+- Persistência local no dispositivo usando `localStorage`.
+- Ícone PWA de ovelha cartunizada com olhos em formato de cifrão.
+
+## Observação sobre os dados
+
+As contas são salvas no navegador do dispositivo atual. Para sincronizar os mesmos dados entre celular e PC, será necessário adicionar login e um banco de dados online.

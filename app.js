@@ -4,11 +4,13 @@ const initialAccounts = [
   { id: 3, description: 'Internet', category: 'Serviços', amount: 119.90, dueDate: '2026-12-22', paid: false },
   { id: 4, description: 'Academia', category: 'Saúde', amount: 89.90, dueDate: '2026-12-05', paid: true },
 ];
-let accounts = [...initialAccounts];
+const savedAccounts = localStorage.getItem('sena-finance-accounts');
+let accounts = savedAccounts ? JSON.parse(savedAccounts) : [...initialAccounts];
 const money = value => value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 const date = value => new Date(`${value}T12:00:00`).toLocaleDateString('pt-BR');
 const list = document.querySelector('#account-list'), dialog = document.querySelector('#account-dialog'), form = document.querySelector('#account-form');
 let editingId = null;
+function persist() { localStorage.setItem('sena-finance-accounts', JSON.stringify(accounts)); }
 function render() {
   const query = document.querySelector('#search').value.toLowerCase().trim(), filter = document.querySelector('#status-filter').value;
   const visible = accounts.filter(account => (`${account.description} ${account.category}`).toLowerCase().includes(query) && (filter === 'all' || (filter === 'paid' ? account.paid : !account.paid))).sort((a, b) => a.dueDate.localeCompare(b.dueDate));
@@ -20,8 +22,8 @@ function render() {
 }
 function openEditor(account = null) { editingId = account?.id ?? null; document.querySelector('#dialog-eyebrow').textContent = account ? 'EDITAR CONTA' : 'NOVA CONTA'; document.querySelector('#dialog-title').textContent = account ? 'Editar conta' : 'Adicionar conta'; form.reset(); if (account) { form.elements.description.value = account.description; form.elements.amount.value = account.amount; form.elements.dueDate.value = account.dueDate; form.elements.category.value = account.category; form.elements.paid.checked = account.paid; } dialog.showModal(); }
 document.querySelector('#search').addEventListener('input', render); document.querySelector('#status-filter').addEventListener('change', render); document.querySelector('#open-form').addEventListener('click', () => openEditor());
-list.addEventListener('click', event => { const toggleId = Number(event.target.dataset.toggle), editId = Number(event.target.dataset.edit), deleteId = Number(event.target.dataset.delete); if (toggleId) { accounts = accounts.map(account => account.id === toggleId ? { ...account, paid: !account.paid } : account); render(); return; } if (deleteId) { const account = accounts.find(item => item.id === deleteId); if (account && window.confirm(`Apagar a conta “${account.description}”?`)) { accounts = accounts.filter(item => item.id !== deleteId); render(); } return; } if (editId) openEditor(accounts.find(account => account.id === editId)); });
-form.addEventListener('submit', event => { event.preventDefault(); const data = new FormData(event.target), updated = { description: data.get('description'), category: data.get('category'), amount: Number(data.get('amount')), dueDate: data.get('dueDate'), paid: data.get('paid') === 'on' }; if (editingId) accounts = accounts.map(account => account.id === editingId ? { ...account, ...updated } : account); else accounts.push({ id: Date.now(), ...updated }); editingId = null; event.target.reset(); dialog.close(); render(); });
+list.addEventListener('click', event => { const toggleId = Number(event.target.dataset.toggle), editId = Number(event.target.dataset.edit), deleteId = Number(event.target.dataset.delete); if (toggleId) { accounts = accounts.map(account => account.id === toggleId ? { ...account, paid: !account.paid } : account); persist(); render(); return; } if (deleteId) { const account = accounts.find(item => item.id === deleteId); if (account && window.confirm(`Apagar a conta “${account.description}”?`)) { accounts = accounts.filter(item => item.id !== deleteId); persist(); render(); } return; } if (editId) openEditor(accounts.find(account => account.id === editId)); });
+form.addEventListener('submit', event => { event.preventDefault(); const data = new FormData(event.target), updated = { description: data.get('description'), category: data.get('category'), amount: Number(data.get('amount')), dueDate: data.get('dueDate'), paid: data.get('paid') === 'on' }; if (editingId) accounts = accounts.map(account => account.id === editingId ? { ...account, ...updated } : account); else accounts.push({ id: Date.now(), ...updated }); persist(); editingId = null; event.target.reset(); dialog.close(); render(); });
 const themeToggle = document.querySelector('#theme-toggle'), savedTheme = localStorage.getItem('minhas-contas-theme');
 if (savedTheme === 'dark') { document.body.classList.add('dark'); themeToggle.innerHTML = '☀ <span>Modo claro</span>'; themeToggle.setAttribute('aria-label', 'Ativar modo claro'); }
 themeToggle.addEventListener('click', () => { const dark = document.body.classList.toggle('dark'); localStorage.setItem('minhas-contas-theme', dark ? 'dark' : 'light'); themeToggle.innerHTML = dark ? '☀ <span>Modo claro</span>' : '☾ <span>Modo escuro</span>'; themeToggle.setAttribute('aria-label', dark ? 'Ativar modo claro' : 'Ativar modo escuro'); });
