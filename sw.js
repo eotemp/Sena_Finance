@@ -1,4 +1,4 @@
-const CACHE = 'sena-financeiro-v9';
+const CACHE = 'sena-financeiro-v10';
 const ASSETS = ['./', './index.html', './styles.css', './animations.css', './gold-theme.css', './dark-gray.css', './filter-ui.css', './mobile-ui.css', './app.js', './manifest.json', './icon.png'];
 self.addEventListener('install', event => event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting())));
 self.addEventListener('activate', event => event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key !== CACHE).map(key => caches.delete(key)))).then(() => self.clients.claim())));

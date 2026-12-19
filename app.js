@@ -32,9 +32,9 @@ function render() {
   const filter = document.querySelector('#status-filter').value;
   const visible = accounts.filter(account => (`${account.description} ${account.category}`).toLowerCase().includes(query) && (filter === 'all' || (filter === 'paid' ? account.paid : !account.paid))).sort((a, b) => a.dueDate.localeCompare(b.dueDate));
   list.innerHTML = visible.map(account => `<article class="account-row"><div class="account-main"><span class="category-dot"></span><div><div class="account-name">${account.description}</div><div class="account-meta">${account.category} · vence em ${date(account.dueDate)}</div></div></div><div class="amount">${money(account.amount)}</div><span class="status ${account.paid ? 'paid' : 'open'}"><span class="status-icon">${account.paid ? '✓' : '!'}</span>${account.paid ? 'Pago' : 'Em aberto'}</span><button class="status-button" data-toggle="${account.id}" aria-label="${account.paid ? 'Marcar como não paga' : 'Marcar como paga'}" title="${account.paid ? 'Marcar como não paga' : 'Marcar como paga'}">${account.paid ? 'Desfazer' : 'Marcar como paga'}</button><button class="edit-button" data-edit="${account.id}" aria-label="Editar ${account.description}" title="Editar conta">Editar</button><button class="delete-button" data-delete="${account.id}" aria-label="Apagar ${account.description}" title="Apagar conta">Apagar</button></article>`).join('');
-  list.querySelectorAll('.status-button').forEach(button => { button.dataset.actionLabel = button.textContent.includes('Marcar') ? 'Pagar' : 'Desfazer'; button.textContent = ''; });
-  list.querySelectorAll('.edit-button').forEach(button => { button.dataset.actionLabel = 'Editar'; button.textContent = ''; });
-  list.querySelectorAll('.delete-button').forEach(button => { button.dataset.actionLabel = 'Apagar'; button.textContent = ''; });
+  list.querySelectorAll('.status-button').forEach(button => { button.dataset.actionLabel = button.textContent.includes('Marcar') ? 'Pagar' : 'Desfazer'; });
+  list.querySelectorAll('.edit-button').forEach(button => { button.dataset.actionLabel = 'Editar'; });
+  list.querySelectorAll('.delete-button').forEach(button => { button.dataset.actionLabel = 'Apagar'; });
   document.querySelector('#empty-state').hidden = visible.length > 0;
   const total = accounts.reduce((sum, account) => sum + account.amount, 0), open = accounts.filter(account => !account.paid), paid = accounts.filter(account => account.paid);
   document.querySelector('#month-total').textContent = money(total);
