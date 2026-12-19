@@ -16,7 +16,7 @@ Ele pode ser instalado no celular ou no PC pelo navegador, sem precisar abrir o 
 - Modo claro e escuro.
 - Tema dourado e animações.
 - Persistência local no dispositivo usando `localStorage`.
-- Ícone PWA de ovelha cartunizada com olhos em formato de cifrão.
+- Ícone PWA ilustrado personalizado enviado para o projeto.
 - Atualização automática do PWA ao publicar novas versões.
 
 ## Observação sobre os dados
