@@ -17,7 +17,12 @@ Ele pode ser instalado no celular ou no PC pelo navegador, sem precisar abrir o 
 - Tema dourado e animações.
 - Persistência local no dispositivo usando `localStorage`.
 - Ícone PWA de ovelha cartunizada com olhos em formato de cifrão.
+- Atualização automática do PWA ao publicar novas versões.
 
 ## Observação sobre os dados
 
 As contas são salvas no navegador do dispositivo atual. Para sincronizar os mesmos dados entre celular e PC, será necessário adicionar login e um banco de dados online.
+
+## Atualizações
+
+Quando houver uma nova versão publicada, o service worker verifica os arquivos online ao abrir o app, atualiza o cache e recarrega a interface. O usuário não precisa desinstalar o aplicativo.
