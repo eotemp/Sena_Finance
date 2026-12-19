@@ -1,14 +1,5 @@
 /* Controles pensados para toque em telas pequenas. */
 .status-filter select { display: none; }
-.status-display {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  color: var(--text);
-  font-size: 13px;
-  font-weight: 750;
-  white-space: nowrap;
-}
 
 @media (max-width: 600px) {
   .status-filter {
@@ -16,7 +7,6 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 4px;
     min-height: 48px;
     padding: 7px 12px;
     border: 1px solid var(--border);
@@ -37,48 +27,67 @@
   .topbar-actions .primary-button::before,
   .topbar-actions .theme-button::before { content: none; }
 
+  /* Ações rápidas: ícone + nome curto, distribuídos como uma barra de app. */
+  .account-row {
+    grid-template-columns: 1fr auto;
+    gap: 10px 12px;
+  }
+
+  .account-main { grid-column: 1 / -1; }
+  .amount { grid-column: 1; }
+  .status { grid-column: 2; }
+
   .account-row > .status-button,
   .account-row > .edit-button,
   .account-row > .delete-button {
-    width: 44px;
+    grid-row: 3;
+    width: 100%;
+    min-width: 0;
     height: 44px;
     min-height: 44px;
-    padding: 0;
-    border: 1px solid var(--border);
+    padding: 0 6px;
+    border: 1px solid;
     border-radius: 13px;
-    background: var(--surface);
-    display: inline-grid;
-    place-items: center;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
     font-size: 0;
+    font-weight: 800;
     line-height: 1;
     box-shadow: 0 3px 10px rgba(25, 48, 40, .06);
+    transition: transform .18s ease, filter .18s ease;
   }
+
+  .account-row > .status-button { grid-column: 1; color: #176b4b; background: #e9f8f0; border-color: #b9e7ce; }
+  .account-row > .edit-button { grid-column: 2; color: #315f8d; background: #edf5ff; border-color: #c7ddf4; }
+  .account-row > .delete-button { grid-column: 1 / -1; color: #a33d3d; background: #fff0f0; border-color: #f0c7c7; }
 
   .account-row > .status-button::before,
   .account-row > .edit-button::before,
   .account-row > .delete-button::before {
-    display: block;
-    width: 20px;
-    height: 20px;
-    text-align: center;
+    display: inline-grid;
+    place-items: center;
+    width: 21px;
+    height: 21px;
+    border-radius: 7px;
     font-family: "Segoe UI Symbol", "Arial Unicode MS", Arial, sans-serif;
-    font-size: 20px;
-    font-weight: 700;
-    line-height: 20px;
-    transform: translateY(-1px);
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 21px;
   }
 
-  .account-row > .status-button::before { content: "\2713"; }
-  .account-row > .edit-button::before { content: "\270E"; }
-  .account-row > .delete-button::before { content: "\232B"; }
+  .account-row > .status-button::before { content: "\2713"; background: #c9efda; }
+  .account-row > .edit-button::before { content: "\270E"; background: #d8eaff; }
+  .account-row > .delete-button::before { content: "\232B"; background: #ffdada; }
+  .account-row > .status-button::after,
+  .account-row > .edit-button::after,
+  .account-row > .delete-button::after { content: attr(data-action-label); font-size: 12px; }
   .account-row > .status-button:active,
   .account-row > .edit-button:active,
-  .account-row > .delete-button:active { transform: scale(.94); }
+  .account-row > .delete-button:active { transform: scale(.97); filter: brightness(.97); }
 
-  .account-row > .status-button { color: #56766b; }
-  .account-row > .edit-button { color: #3d6d9a; }
-  .account-row > .delete-button { color: #b34a4a; }
-  body.dark .account-row > .status-button,
-  body.dark .account-row > .edit-button,
-  body.dark .account-row > .delete-button { background: #202d2a; }
+  body.dark .account-row > .status-button { color: #a9e2c7; background: #214c3c; border-color: #3b8062; }
+  body.dark .account-row > .edit-button { color: #b7d6f5; background: #243b52; border-color: #416d96; }
+  body.dark .account-row > .delete-button { color: #ffb7b7; background: #4a2929; border-color: #8f4d4d; }
 }
