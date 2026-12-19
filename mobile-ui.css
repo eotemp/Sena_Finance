@@ -24,20 +24,6 @@
     background: var(--surface);
   }
 
-  .status-display {
-    display: inline-flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    color: var(--text);
-    font-size: 12px;
-    font-weight: 750;
-    line-height: 1.05;
-    text-align: center;
-  }
-
-  .status-display span:last-child { color: var(--muted); }
-
   .topbar-actions button {
     display: inline-flex;
     align-items: center;

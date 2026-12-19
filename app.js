@@ -5,10 +5,8 @@ document.head.appendChild(mobileStyle);
 
 const statusFilter = document.querySelector('#status-filter');
 Array.from(statusFilter.options).slice(1).forEach(option => option.remove());
-const statusDisplay = document.createElement('span');
-statusDisplay.className = 'status-display';
-statusDisplay.innerHTML = '<span>Todos os</span><span>status</span>';
-statusFilter.parentElement.appendChild(statusDisplay);
+Array.from(statusFilter.parentElement.childNodes).filter(node => node.nodeType === Node.TEXT_NODE).forEach(node => node.remove());
+Array.from(statusFilter.parentElement.parentElement.childNodes).filter(node => node.nodeType === Node.TEXT_NODE).forEach(node => node.remove());
 statusFilter.setAttribute('aria-hidden', 'true');
 statusFilter.tabIndex = -1;
 
