@@ -1,0 +1,61 @@
+/* Controles pensados para toque: menos aparência de formulário e mais linguagem de app. */
+@media (max-width: 600px) {
+  .topbar-actions button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 48px;
+    border-radius: 14px;
+  }
+
+  .topbar-actions .primary-button::before {
+    content: '＋';
+    font-size: 20px;
+    line-height: 1;
+  }
+
+  .topbar-actions .theme-button::before {
+    content: '☾';
+    font-size: 19px;
+    line-height: 1;
+  }
+
+  .account-row > .status-button,
+  .account-row > .edit-button,
+  .account-row > .delete-button {
+    width: 44px;
+    height: 44px;
+    min-height: 44px;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: var(--surface);
+    display: inline-grid;
+    place-items: center;
+    font-size: 0;
+    box-shadow: 0 3px 10px rgba(25, 48, 40, .06);
+  }
+
+  .account-row > .status-button::before,
+  .account-row > .edit-button::before,
+  .account-row > .delete-button::before {
+    font-size: 20px;
+    line-height: 1;
+    font-weight: 800;
+  }
+
+  .account-row > .status-button::before { content: '✓'; }
+  .account-row > .edit-button::before { content: '✎'; }
+  .account-row > .delete-button::before { content: '⌫'; }
+  .account-row > .status-button:active,
+  .account-row > .edit-button:active,
+  .account-row > .delete-button:active { transform: scale(.94); }
+
+  .account-row > .status-button { color: #56766b; }
+  .account-row > .edit-button { color: #3d6d9a; }
+  .account-row > .delete-button { color: #b34a4a; }
+  body.dark .account-row > .status-button,
+  body.dark .account-row > .edit-button,
+  body.dark .account-row > .delete-button { background: #202d2a; }
+}
