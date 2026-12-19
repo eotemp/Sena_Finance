@@ -40,7 +40,6 @@
   .account-row > .status-button,
   .account-row > .edit-button,
   .account-row > .delete-button {
-    grid-row: 3;
     width: 100%;
     min-width: 0;
     height: 44px;
@@ -59,9 +58,9 @@
     transition: transform .18s ease, filter .18s ease;
   }
 
-  .account-row > .status-button { grid-column: 1; color: #176b4b; background: #e9f8f0; border-color: #b9e7ce; }
-  .account-row > .edit-button { grid-column: 2; color: #315f8d; background: #edf5ff; border-color: #c7ddf4; }
-  .account-row > .delete-button { grid-column: 1 / -1; color: #a33d3d; background: #fff0f0; border-color: #f0c7c7; }
+  .account-row > .delete-button { grid-column: 1 / -1; grid-row: 3; color: #a33d3d; background: #fff0f0; border-color: #f0c7c7; }
+  .account-row > .status-button { grid-column: 1; grid-row: 4; color: #176b4b; background: #e9f8f0; border-color: #b9e7ce; }
+  .account-row > .edit-button { grid-column: 2; grid-row: 4; color: #315f8d; background: #edf5ff; border-color: #c7ddf4; }
 
   .account-row > .status-button::before,
   .account-row > .edit-button::before,
