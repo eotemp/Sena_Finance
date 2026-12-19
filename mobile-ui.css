@@ -1,4 +1,4 @@
-/* Controles pensados para toque: menos aparência de formulário e mais linguagem de app. */
+/* Controles pensados para toque em telas pequenas. */
 @media (max-width: 600px) {
   .topbar-actions button {
     display: inline-flex;
@@ -9,17 +9,9 @@
     border-radius: 14px;
   }
 
-  .topbar-actions .primary-button::before {
-    content: '＋';
-    font-size: 20px;
-    line-height: 1;
-  }
-
-  .topbar-actions .theme-button::before {
-    content: '☾';
-    font-size: 19px;
-    line-height: 1;
-  }
+  /* Os símbolos já são renderizados pelo HTML/app.js; evita duplicação. */
+  .topbar-actions .primary-button::before,
+  .topbar-actions .theme-button::before { content: none; }
 
   .account-row > .status-button,
   .account-row > .edit-button,
@@ -34,20 +26,27 @@
     display: inline-grid;
     place-items: center;
     font-size: 0;
+    line-height: 1;
     box-shadow: 0 3px 10px rgba(25, 48, 40, .06);
   }
 
   .account-row > .status-button::before,
   .account-row > .edit-button::before,
   .account-row > .delete-button::before {
+    display: block;
+    width: 20px;
+    height: 20px;
+    text-align: center;
+    font-family: "Segoe UI Symbol", "Arial Unicode MS", Arial, sans-serif;
     font-size: 20px;
-    line-height: 1;
-    font-weight: 800;
+    font-weight: 700;
+    line-height: 20px;
+    transform: translateY(-1px);
   }
 
-  .account-row > .status-button::before { content: '✓'; }
-  .account-row > .edit-button::before { content: '✎'; }
-  .account-row > .delete-button::before { content: '⌫'; }
+  .account-row > .status-button::before { content: "\2713"; }
+  .account-row > .edit-button::before { content: "\270E"; }
+  .account-row > .delete-button::before { content: "\232B"; }
   .account-row > .status-button:active,
   .account-row > .edit-button:active,
   .account-row > .delete-button:active { transform: scale(.94); }
