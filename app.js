@@ -3,6 +3,15 @@ mobileStyle.rel = 'stylesheet';
 mobileStyle.href = 'mobile-ui.css';
 document.head.appendChild(mobileStyle);
 
+const statusFilter = document.querySelector('#status-filter');
+Array.from(statusFilter.options).slice(1).forEach(option => option.remove());
+const statusDisplay = document.createElement('span');
+statusDisplay.className = 'status-display';
+statusDisplay.innerHTML = '<span>Todos os</span><span>status</span>';
+statusFilter.parentElement.appendChild(statusDisplay);
+statusFilter.setAttribute('aria-hidden', 'true');
+statusFilter.tabIndex = -1;
+
 const initialAccounts = [
   { id: 1, description: 'Aluguel', category: 'Moradia', amount: 1850, dueDate: '2026-12-10', paid: true },
   { id: 2, description: 'Energia elétrica', category: 'Serviços', amount: 146.72, dueDate: '2026-12-20', paid: false },
